@@ -1,0 +1,75 @@
+<head>
+ <link rel="stylesheet" href="../index.css"></link>
+</head>
+<html class="background2" id="page">
+
+<a style="float: right;" target="_blank" href="../index.html?page=pages/exponentialism.html">link to this page</a>
+
+<h1>Exponentialism</h1>
+<hr>
+
+<img src="../images/logistic_growth.webp" class="basics"></img>
+<article class="basics">
+Exponentialism is the tendency to see all things in terms of exponential growth or to see processes which show exponential growth as the main drivers of all growth.
+<br><br>
+Associated with it is a tendency to refer to both exponential growth and logistic growth as just exponential growth, and to implicitly mean logistic growth with unknown limit when saying exponential growth.
+</article>
+
+<hr>
+
+<h1>Known rules of thumb</h1>
+<table class="styled center">
+  <tr><th>Subject</th><th>% annually</th><th>× per gigasecond</th><th>doubling time</th></tr>
+  <tr><td>human population</td><td>1.315%</td><td>×1.51283</td><td>53.1 years</td></tr>
+  <tr><td>economic wealth</td><td>1.545%</td><td>×1.62554</td><td>45.2 years</td></tr>
+  <tr><td>power production</td><td>2.232%</td><td>×2.01275</td><td>31.4 years</td></tr>
+  <tr><td>calculator </td><td><input type="number" size=4 id="percent_annually" onInput="from_percent_annually()"></input>%</td><td>×<input type="number" size=6 id="per_gigasecond" onInput="from_per_gigasecond()"></input></td><td><input type="number" size=3 id="doubling_time_years" onInput="from_doubling_time()"></input> years</td></tr>
+</table>
+<article>
+Commonly used values for growth rates of several processes known to be on average roughly well approximated by exponential growth.
+<br><br>
+Any of these can be converted into the other:
+<ul>
+  <li>doubling time = 1Gs / log<sub>2</sub>( [× per Gs] ) = 1year / log<sub>2</sub>( 100%+[% annually] )</li>
+  <li>% annually = [× per gigasecond] ^ (1 year / 1 gigasecond) - 100% = 2 ^ (1 year / [doubling time]) - 100%</li>
+  <li>× per gigasecond = (100% + [% annually]) ^ (1 gigasecond / 1 year) = 2 ^ (1 gigasecond / [doubling time])</li>
+</ul>
+(note: percentage sign is treated as a 0.01 multiplier in calculations)
+</article>
+
+</html>
+
+<script>
+document.getElementById("percent_annually").value = 1;
+from_percent_annually();
+
+function from_percent_annually(){
+  percent = document.getElementById("percent_annually").value * 1.0;
+  
+  per_gigasecond = Math.pow(1 + (percent/100),31.68808781);
+  document.getElementById("per_gigasecond").value = per_gigasecond.toFixed(5);
+  
+  doubling_time_years = 1 / Math.log2(1 + (percent/100));
+  document.getElementById("doubling_time_years").value = doubling_time_years.toFixed(2);
+}
+
+function from_per_gigasecond(){
+  per_gigasecond = document.getElementById("per_gigasecond").value * 1.0;
+  
+  percent_annually = 100*(Math.pow(per_gigasecond,0.0315576)-1);
+  document.getElementById("percent_annually").value = percent_annually.toFixed(3);
+  
+  doubling_time_years = 31.68808781 / Math.log2(per_gigasecond);
+  document.getElementById("doubling_time_years").value = doubling_time_years.toFixed(2);
+}
+
+function from_doubling_time(){
+  doubling_time_years = document.getElementById("doubling_time_years").value * 1.0;
+  
+  percent_annually = (Math.pow(2,1/doubling_time_years)-1)*100;
+  document.getElementById("percent_annually").value = percent_annually.toFixed(3);
+  
+  per_gigasecond = Math.pow(2,31.68808781/doubling_time_years);
+  document.getElementById("per_gigasecond").value = per_gigasecond.toFixed(5);
+}
+</script>
