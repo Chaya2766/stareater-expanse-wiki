@@ -45,7 +45,7 @@ If you did get here through a link in my description, feel free to mention that 
 
 <h1>other miscellaneous information</h1>
 <article>
-By now I've spent roughly <span id="time_used">[lifetime percentage passed]</span>% of my statistically expected lifespan, and should still be alive for about <span id="time_left" style="white-space: nowrap;">[time_left]</span> seconds.
+By now I've spent roughly <span id="time_used">[lifetime percentage passed]</span>% of my statistically expected lifespan, and should still be alive for about <span id="time_left" style="white-space: nowrap;">[time_left]</span> seconds (&approx; <span id="weeks_left">[weeks_left]</span> weeks).
 <br>
 
 <div style="margin: 0 auto; width: width: 98vw; text-align: center;">
@@ -83,8 +83,13 @@ function DeathClock(){
   time_now = Math.floor(Date.now() / 1000);
   birth_time = 951825600;
   death_time = 3314001600;//unix timestamp corresponding to some time in 2075
+  
   seconds_left = death_time - time_now;
   document.getElementById("time_left").innerHTML = seconds_left.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  
+  weeks_left = Math.floor(seconds_left / 604800);
+  document.getElementById("weeks_left").innerHTML = weeks_left.toString();
+  
   time_used = (time_now - birth_time)/(death_time - birth_time);
   //document.getElementById("time_used").innerHTML = (100*time_used).toFixed(1).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");//old version of the next line
   document.getElementById("time_used").innerHTML = (Math.floor(1000*time_used)/10).toFixed(1).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
