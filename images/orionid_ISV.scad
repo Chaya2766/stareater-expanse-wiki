@@ -52,7 +52,7 @@ color([0.2,0.2,0.2]){
         rotate([90,-90,-10]){
             translate([0,0,29.1]){
                 linear_extrude(1,true){
-                text("ISV Orionid",8,valign="center",font="noto sans");
+                text("IPV Orionid",8,valign="center",font="noto sans");
                 }//size 20
             }
         }
@@ -161,7 +161,7 @@ orionid_ISV(true);
 //$vpr=[55*(0.6+0.9*$t),0,25];
 
 $vpd=2250;
-$vpr=[66.9,0,25.5];
+$vpr=[55,0,25];
 $vpt=[0,0,400];
 
 /*
