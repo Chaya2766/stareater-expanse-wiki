@@ -11,15 +11,17 @@
 Finespun is a small mining settlement in the solar system asteroid belt, inhabited in majority by <a href="UEIA.html">UEIA</a> workers and a single human brain emulation known as <a href="felicity.html">Felicity</a>.
 <br><br>
 A unique feature of this settlement is its reliance on a custom ecosystem of technology that all together allows any piece of itself to be produced from just sunlight and asteroid regolith all the while remaining simple enough that every single worker on Finespun understands every single piece of equipment.
+<!--
 <br><br>
 Despite its absurd tech ecosystem, the settlement is capable of comfortably maintaining a growth rate of ×20 per gigasecond, and can achieve growth rates as high as ×27 per gigasecond if all the resources are poured into further expanding its power and production infrastructure, while absolutely isolated from the broader economy.
 <br><br>
-The settlement's growth can be supercharged by direct financial support, which at the extreme allows it to just barely surpass a growth rate of 100% annually, about ×3921498556 per gigasecond - in that arrangement the entirety of the funding is spent on shipments of high purity gallium and arsenic for solar cells, while all other materials are still produced locally as usual.
+The settlement's growth can be supercharged by direct financial support, which at the extreme allows it to just barely surpass a growth rate of 100% annually, about ×3921498556 per gigasecond - in that arrangement the entirety of the funding is spent on shipments of bulk purity gallium and arsenic for on-site refinement for solar cells, while all other materials are still produced locally as usual.
 <br><br>
 <span class="meta">The 20× and 27× growth rates were determined experimentally on 26-03-2026 by playing the <a href="finespun_economic_simulator.html">finespun economic simulator</a> (which is currently still work in progress) for 1 gigasecond of ingame time.
 The annual doubling was found around unix time 1 780 237 925 after the trade mechanic was partially implemented, but the cost of such growth couldn't be determined because I used bulk prices for elements instead of prices for high purity elements.</span>
 <br>
 <span class="meta">After implementing autoplay in the finespun economic simulator, which is capable of performing the same actions I would but without getting bored and clicking wait multiple times in a row to make things go faster or making occasional mistakes, the upper bound on finespun's growth rate without financial assistance increased to somewhere a bit less than 15% annually and more than 70× gigasecondly. Maybe this provides some valid empirical data on how much growth rate loss is expected as a result from mismanagement by the human in charge?</span>
+-->
 </article>
 
 <hr>
@@ -46,6 +48,7 @@ There is a standard template for work assignments which is meant to be used in m
 <hr>
 
 <h1>Growth history</h1>
+<!--
 <table class="styled left">
   <tr><th colspan=4>Finespun growth rate</th></tr>
   <tr><td>date</td><td>solar arrays</td><td>power generation target</td><td>kardashev level</td></tr>
@@ -65,16 +68,38 @@ There is a standard template for work assignments which is meant to be used in m
   <tr><td>16 269 607 000</td><td>315 539</td><td>87.885GW</td><td>0.49</td></tr>
   <tr><td><b class="tip" tip="growth target reached">16 312 716 000</b></td><td>400 000</td><td>100GW</td><td>0.5</td></tr>
 </table>
+-->
+<table class="styled left">
+  <tbody id="growth_table">
+  <tr><th colspan="4">Growth history</th></tr>
+  <tr><td>time</td><td>solar arrays</td><td>power generation</td><td>kardashev</td></tr>
+  <tr><td>15 000 000 000</td><td>1</td><td>250kW</td><td>-0.060</td></tr>
+  <tr><td>15 100 000 000</td><td>7</td><td>1.750MW</td><td>0.024</td></tr><tr><td>15 200 000 000</td><td>105</td><td>26.250MW</td><td>0.142</td></tr><tr><td>15 300 000 000</td><td>1 488</td><td>372.000MW</td><td>0.257</td></tr><tr><td>15 400 000 000</td><td>20 675</td><td>5.169GW</td><td>0.371</td></tr><!--<tr><td>17 450 000 000</td><td>57532</td><td>14.383GW</td><td>0.416</td></tr><tr><td>17 460 000 000</td><td>67658</td><td>16.915GW</td><td>0.423</td></tr><tr><td>17 470 000 000</td><td>78727</td><td>19.682GW</td><td>0.429</td></tr><tr><td>17 480 000 000</td><td>90754</td><td>22.689GW</td><td>0.436</td></tr><tr><td>17 490 000 000</td><td>103715</td><td>25.929GW</td><td>0.441</td></tr>--><tr><td>15 500 000 000</td><td>117 560</td><td>29.390GW</td><td>0.447</td></tr><!--<tr><td>17 510 000 000</td><td>132300</td><td>33.075GW</td><td>0.452</td></tr><tr><td>17 520 000 000</td><td>147990</td><td>36.998GW</td><td>0.457</td></tr><tr><td>17 530 000 000</td><td>164463</td><td>41.116GW</td><td>0.461</td></tr><tr><td>17 540 000 000</td><td>182030</td><td>45.508GW</td><td>0.466</td></tr><tr><td>17 550 000 000</td><td>200542</td><td>50.136GW</td><td>0.470</td></tr><tr><td>17 560 000 000</td><td>219994</td><td>54.998GW</td><td>0.474</td></tr><tr><td>17 570 000 000</td><td>240299</td><td>60.075GW</td><td>0.478</td></tr><tr><td>17 580 000 000</td><td>261505</td><td>65.376GW</td><td>0.482</td></tr><tr><td>17 590 000 000</td><td>283609</td><td>70.902GW</td><td>0.485</td></tr>--><tr><td>15 600 000 000</td><td>306 498</td><td>76.624GW</td><td>0.488</td></tr><!--<tr><td>17 610 000 000</td><td>330460</td><td>82.615GW</td><td>0.492</td></tr><tr><td>17 615 000 000</td><td>342778</td><td>85.695GW</td><td>0.493</td></tr><tr><td>17 620 000 000</td><td>355344</td><td>88.836GW</td><td>0.495</td></tr><tr><td>17 625 000 000</td><td>368138</td><td>92.034GW</td><td>0.496</td></tr><tr><td>17 630 000 000</td><td>381148</td><td>95.287GW</td><td>0.498</td></tr><tr><td>17 632 000 000</td><td>386416</td><td>96.604GW</td><td>0.498</td></tr><tr><td>17 633 000 000</td><td>389063</td><td>97.266GW</td><td>0.499</td></tr><tr><td>17 634 000 000</td><td>391719</td><td>97.930GW</td><td>0.499</td></tr><tr><td>17 635 000 000</td><td>394382</td><td>98.596GW</td><td>0.499</td></tr><tr><td>17 636 000 000</td><td>397055</td><td>99.264GW</td><td>0.500</td></tr><tr><td>17 637 000 000</td><td>399735</td><td>99.934GW</td><td>0.500</td></tr><tr><td>17 638 000 000</td><td>402425</td><td>100.606GW</td><td>0.500</td></tr><tr><td>17 639 000 000</td><td>402425</td><td>100.606GW</td><td>0.500</td></tr>--><tr><td>15 639 000 000</td><td>400 000</td><td>100.000GW</td><td>0.500</td></tr></tbody>
+</table>
 <article>
-Finespun officially opened right at the beginning of the 15-gigasecond epoch, with financial backing from <a href="ITON.html">ITON</a>, which was spent pretty much entirely on shipments of high purity gallium and arsenic for construction of the settlement's <a href="ftt_GaAs_photovoltaics.html">concentrated solar arrays</a>.
-The funding continued until 32 000 solar arrays were completed, producing a total 8 gigawatts of power, with the gallium and arsenic totaling roughly 5.9 billion <a href="embercold_region_economy.html">dollars equivalent</a>.
-Further growth was fueled by the settlement's own production, in pretty much complete isolation from the <a href="embercold_region.html">embercold region</a>'s economy apart from very occasional exchanges.
+Finespun officially opened right at the beginning of the 15-gigasecond epoch, with financial and technical support from <a href="ITON.html">ITON</a>, consisting mostly of shipments of bulk purity gallium and arsenic for on-site refinements for construction of the settlement's <a href="ftt_GaAs_photovoltaics.html">concentrated solar arrays</a>.
+The settlement's growth rate peaked out at 119% annually around UT 15 415 000 000, and continued to remain extremely high until beginning to drop rapidly around 15 600 000 000.
 <br><br>
-The end of funding is visibly reflected in the growth rate as from <a href="unix_time.html">unix time</a> 15 000 000 000 to 15 469 607 000 the settlement maintained a 100% annual growth rate (×3921498556 growth per gigasecond), but after the funding stopped, the remaining growth progressed at only 9.9% annual growth rate (×20 growth per gigasecond).
-After reaching kardashev-0.5 power production, the settlement stopped growing as it was considered to have reached final size at that point, and began to produce excess material.
+The funding continued until 400 000 solar arrays were completed, at which point the settlement had purchased a total of 809 562 kg bulk gallium and 870 117 kg bulk arsenic from Noca Bell, totaling roughly 116 million <a href="embercold_region_economy.html">dollars equivalent</a>.
+ITON's support mostly ended at that point due to the settlement's sharply declining growth rate - kardashev-0.5 was decided as the end point of the settlement's growth as past that point the economy of small scale that makes it work proves no longer effective.
 <br><br>
-Vast majority of the excess material would end up sold off to <a href="noca_bell.html">Noca Bell</a> which would benefit greatly from the multiple tonnes of isotopically pure elements that the settlement produces every megasecond.
+For the rest of the 15th gigasecond all of the excess material would end up sold off to <a href="noca_bell.html">Noca Bell</a> for roughly twice the bulk price, yielding ITON a 335× profit margin from the multiple tonnes of isotopically pure elements that the settlement produces every megasecond.
+<br><br>
 If sold at market prices, the settlement's production would bring in about 641.6 million dollar equivalent every megasecond, 1.84 billion $e annually or about 58.239 $e every second on average.
+<br><br>
+<span class="meta">This growth history was the result of using the <a href="finespun_economic_simulator.href">finespun economic simulator</a>, by using autoplay at 100ks per step, and also with the number of calutrons, ion beam printers, kilograms of gallium and kilograms of arsenic all set to 1 000 000 000 000. The highest growth rate I noticed during the simulation was 119% annually around time 15 391 000 000, and I noticed it dropping after 15 415 000 000. I ran that experiment at roughly UT 1 797 165 620. At the end there was 	999999190437.8738 kg gallium and 999999129882.7593 kg arsenic left.</span>
+</article>
+
+<h1>ITON's involvment in Finespun's growth</h1>
+<article>
+<a href="felicity.html">Felicity</a>, formerly <a href="patricia_whateverweaver.html">Patricia</a>, had signed a deal with <a href="ITON.html">ITON</a> which constrained her to selling purified chemical elements <b>only</b> to ITON personally.
+Due to the complete absence of competiton that this deal forced, Felicity sold the purified elements at twice the bulk price, even though at market prices they would have been worth roughly 671 times more than the bulk price.
+<br><br>
+Despite the extreme disparity in prices, Felicity continued to buy bulk material from Noca Bell and sell it back after refining at twice the price.
+In her words that setup was a "money duplication glitch" and she mostly disregarded ITON having a 335× profit margin on ver side as acceptable.
+She also sold off much of the material her settlement mined and refined on its own despite the great energy cost attached.
+<br><br>
+The deal expired at precisely unix time 15 999 999 999, lasting one second less than the absolute maximum allowed under Noca Bell law.
 </article>
 
 <br class="division">

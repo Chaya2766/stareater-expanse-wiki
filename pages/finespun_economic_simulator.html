@@ -37,6 +37,8 @@ wait length per turn:
 <input type="number" value="1000" id="autoplay_turn_length"></input>
 seconds (game time)
 <br>
+log growth every <input id="logging_period_input" type="number" size=3 value=250></input> Ms
+<br>
 <br>
 <input type="button" value="wait 1 second" onclick="wait_seconds(1)"></input>
 <input type="button" value="wait 1 kilosecond" onclick="wait_seconds(1E+3)"></input>
@@ -906,7 +908,13 @@ function wait_seconds(s){
   document.getElementById("epoch_time").innerHTML = T.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   document.getElementById("time_passed").innerHTML = (T - start_timestamp).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   
-  if(T_start < (T - (T % 250e6))){
+  if(document.getElementById("logging_period_input").value > 0){
+    logging_period = document.getElementById("logging_period_input").value * 1e6;
+  } else {
+    document.getElementById("logging_period_input").value = 250;
+  }
+  
+  if(T_start < (T - (T % logging_period))){
     document.getElementById("growth_table").innerHTML += '<tr><td>'+T.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")+'</td><td>'+C.toString()+'</td><td>'+add_metric_prefix(C*250e3,precision=3).toString()+'W</td><td>'+((Math.log10(C*250e3)-6)/10).toFixed(3)+'</td></tr>';
   }
   
