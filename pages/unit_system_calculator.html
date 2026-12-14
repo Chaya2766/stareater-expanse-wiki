@@ -2,7 +2,7 @@
  <link rel="stylesheet" href="../index.css"></link>
 </head>
 <html class="background2" id="page">
-<article class="warning">this warning lets the reader know something important about the page. If this sentence is still here on a page different than the testpage.html then I forgot to change it while making a new page.</article>
+<article class="meta warning">this page is largely irrelevant to in-world contents</article>
 <a style="float: right;" target="_blank" href="../index.html?page=pages/unit_system_calculator.html">link to this page</a>
 
 <h1>Unit system calculator</h1>
@@ -23,6 +23,10 @@ Note: you can type in HTML tags into value names and they will be parsed as HTML
   <tr><td>mass</td><td><span id="mass_unit_name">Um</span></td><td><span id="mass_unit_value">[not calculated yet]</span> kg</td></tr>
   <tr><td>frequency</td><td><span id="frequency_unit_name">Uf</span></td><td><span id="frequency_unit_value">[not calculated yet]</span> Hz</td></tr>
   <tr><td>velocity</td><td><span id="velocity_unit_name">Uv</span></td><td><span id="velocity_unit_value">[not calculated yet]</span> m/s</td></tr>
+  <tr><td>force</td><td><span id="force_unit_name">UF</span></td><td><span id="force_unit_value">[not calculated yet]</span> N</td></tr>
+  <tr><td>energy</td><td><span id="energy_unit_name">UE</span></td><td><span id="energy_unit_value">[not calculated yet]</span> J</td></tr>
+  <tr><td>power</td><td><span id="power_unit_name">UP</span></td><td><span id="power_unit_value">[not calculated yet]</span> W</td></tr>
+  <tr><td>pressure</td><td><span id="pressure_unit_name">UP</span></td><td><span id="pressure_unit_value">[not calculated yet]</span> Pa</td></tr>
 </table>
 
 <h1>Base units</h1>
@@ -62,6 +66,18 @@ function calculate_units(){
   
   calculate_velocity();
   rename_velocity_units();
+  
+  calculate_force();
+  rename_force_units();
+  
+  calculate_energy();
+  rename_energy_units();
+  
+  calculate_power();
+  rename_power_units();
+  
+  calculate_pressure();
+  rename_pressure_units();
 }
 
 function calculate_time(){
@@ -169,41 +185,113 @@ function rename_velocity_units(){
 <h1>Force</h1>
 <article>
 
-A force which, when applied to an object with 1 mass unit of mass, will take 1 unit of time to accelerate it to 1 unit of velocity
+A force which, when applied to a mass of 1 <span id="mass_unit_name">Um</span>, will take 1 unit of time to accelerate it to 1 unit of velocity
 <br><br>
 <!--<frac><frac>1 Uf</frac><frac>1 <span id="mass_unit_name">Um</span></frac></frac> × 1 <span id="time_unit_name">Ut</span> = 1 <span id="velocity_unit_name">Uv</span>
 <br><br>
 <frac><frac>1 Uf</frac><frac>1 <span id="mass_unit_name">Um</span></frac></frac> = <frac><frac>1 <span id="velocity_unit_name">Uv</span></frac><frac>1 <span id="time_unit_name">Ut</span></frac></frac>
 <br><br>-->
-1 Uf = <frac><frac>1 <span id="velocity_unit_name">Uv</span></frac><frac>1 <span id="time_unit_name">Ut</span></frac></frac> × 1 <span id="mass_unit_name">Um</span>
+1 <input class="styled" type="text" id="force_unit_name_input" value="UF"></input> = <frac><frac>1 <span id="velocity_unit_name">Uv</span></frac><frac>1 <span id="time_unit_name">Ut</span></frac></frac> × 1 <span id="mass_unit_name">Um</span> = <span id="force_unit_value">[not calculated yet]</span> Pa
 
 </article>
+<script>
+function calculate_force(){
+  force_value = document.getElementById("velocity_unit_value").innerHTML * document.getElementById("mass_unit_value_input").value / document.getElementById("time_unit_value_input").value;
+  
+  const force_value_elements = document.querySelectorAll('[id="force_unit_value"]');
+  force_value_elements.forEach(el => {
+    el.innerHTML = force_value;
+  });
+}
+function rename_force_units(){
+  force_name = document.getElementById("force_unit_name_input").value;
+  const force_name_elements = document.querySelectorAll('[id="force_unit_name"]');
+  
+  force_name_elements.forEach(el => {
+    el.innerHTML = force_name;
+  });
+}
+</script>
 
 <h1>Energy</h1>
 <article>
 
-The amount of energy expended when pushing something across a distance of 1 Ul using a force of 1 Uf.
+The amount of work done when pushing something across a distance of 1 Ul using a force of 1 UF.
 <br><br>
-1 UE = 1 Uf × 1 Ul
+1 <input class="styled" type="text" id="energy_unit_name_input" value="UE"></input> = 1 <span id="force_unit_name">UF</span> × 1 <span id="length_unit_name">Ul</span> = <span id="energy_unit_value">[not calculated yet]</span> J
 
 </article>
+<script>
+function calculate_energy(){
+  energy_value = document.getElementById("force_unit_value").innerHTML * document.getElementById("length_unit_value_input").value;
+  
+  const energy_value_elements = document.querySelectorAll('[id="energy_unit_value"]');
+  energy_value_elements.forEach(el => {
+    el.innerHTML = energy_value;
+  });
+}
+function rename_energy_units(){
+  energy_name = document.getElementById("energy_unit_name_input").value;
+  const energy_name_elements = document.querySelectorAll('[id="energy_unit_name"]');
+  
+  energy_name_elements.forEach(el => {
+    el.innerHTML = energy_name;
+  });
+}
+</script>
 
 <h1>Power</h1>
 <article>
 
-1 unit of energy per unit of time
-
-1 UP = <frac> <frac>1 UE</frac><frac>1 Ut</frac> </frac>
+amount of power which expends 1 unit of energy every 1 unit of time
+<br><br>
+1 <input class="styled" type="text" id="power_unit_name_input" value="UP"></input> = <frac> <frac>1 <span id="energy_unit_name">UE</span></frac><frac>1 <span id="time_unit_name">Ut</span></frac> </frac> = <span id="power_unit_value">[not calculated yet]</span> W
 
 </article>
+<script>
+function calculate_power(){
+  power_value = document.getElementById("energy_unit_value").innerHTML / document.getElementById("time_unit_value_input").value;
+  
+  const power_value_elements = document.querySelectorAll('[id="power_unit_value"]');
+  power_value_elements.forEach(el => {
+    el.innerHTML = power_value;
+  });
+}
+function rename_power_units(){
+  power_name = document.getElementById("power_unit_name_input").value;
+  const power_name_elements = document.querySelectorAll('[id="power_unit_name"]');
+  
+  power_name_elements.forEach(el => {
+    el.innerHTML = power_name;
+  });
+}
+</script>
 
 <h1>Pressure</h1>
 <article>
 1 unit of force distributed across a square with side length of 1 unit of length
-
-1 Up = <frac> <frac>1 Uf</frac><frac>1 Ul × 1 Ul</frac> </frac>
+<br><br>
+1 <input class="styled" type="text" id="pressure_unit_name_input" value="Up"></input> = <frac> <frac>1 <span id="force_unit_name">UF</span></frac><frac>1 <span id="length_unit_name">Ul</span> × 1 <span id="length_unit_name">Ul</span></frac> </frac> = <span id="pressure_unit_value">[not calculated yet]</span> Pa
 
 </article>
+<script>
+function calculate_pressure(){
+  pressure_value = document.getElementById("force_unit_value").innerHTML / (document.getElementById("length_unit_value_input").value * document.getElementById("length_unit_value_input").value);
+  
+  const pressure_value_elements = document.querySelectorAll('[id="pressure_unit_value"]');
+  pressure_value_elements.forEach(el => {
+    el.innerHTML = pressure_value;
+  });
+}
+function rename_pressure_units(){
+  pressure_name = document.getElementById("pressure_unit_name_input").value;
+  const pressure_name_elements = document.querySelectorAll('[id="pressure_unit_name"]');
+  
+  pressure_name_elements.forEach(el => {
+    el.innerHTML = pressure_name;
+  });
+}
+</script>
 
 <h1>todo</h1>
 <article>
