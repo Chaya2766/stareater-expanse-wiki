@@ -755,7 +755,7 @@ details[open].thread summary{
   line-height: 1.05;
   display: inline-block;
   vertical-align: middle;
-  width: 6.8em;
+  width: 11ch;
   word-break: break-all;
 }
 
@@ -837,22 +837,26 @@ li:target,article:target{
 
 /*MATH*/
 
+
+/*the way to use this is <frac> <frac>top</frac><frac>bottom</frac> </frac>*/
 frac{
     display: inline-block;
     position: relative;
     vertical-align: middle;
     letter-spacing: 0.001em;
     text-align: center;
+    bottom: 1px;
 }
 frac  frac:nth-child(1) {
     display: block;
-    padding: 0.1em;
+    padding: 0.05em;
     border-bottom: 1px solid white;
 }
 frac frac:nth-child(2) {
+    padding: 0.05em;
     border-top: 1px solid white;
     position: relative;
-    top: -1px;
+    top: -2px;
 }
 
 /*text colors*/

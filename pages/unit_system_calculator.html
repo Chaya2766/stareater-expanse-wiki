@@ -1,0 +1,218 @@
+<head>
+ <link rel="stylesheet" href="../index.css"></link>
+</head>
+<html class="background2" id="page">
+<article class="warning">this warning lets the reader know something important about the page. If this sentence is still here on a page different than the testpage.html then I forgot to change it while making a new page.</article>
+<a style="float: right;" target="_blank" href="../index.html?page=pages/unit_system_calculator.html">link to this page</a>
+
+<h1>Unit system calculator</h1>
+<hr>
+
+<img src="../images/card_placeholder.png" class="basics"></img>
+<article class="basics">
+Put in your base units of time, length and mass to automatically derive units for other quantities such as force.
+<br><br>
+Note: you can type in HTML tags into value names and they will be parsed as HTML, such as for example using s&lt;sup&gt;-1&lt;/sup&gt; as your frequency unit name to get s<sup>-1</sup>.
+</article>
+<hr>
+
+<table class="styled right">
+  <tr><th>Quantity</th><th>unit</th><th>value</th></tr>
+  <tr><td>time</td><td><span id="time_unit_name">Ut</span></td><td><span id="time_unit_value">[not calculated yet]</span> s</td></tr>
+  <tr><td>length</td><td><span id="length_unit_name">Ul</span></td><td><span id="length_unit_value">[not calculated yet]</span> m</td></tr>
+  <tr><td>mass</td><td><span id="mass_unit_name">Um</span></td><td><span id="mass_unit_value">[not calculated yet]</span> kg</td></tr>
+  <tr><td>frequency</td><td><span id="frequency_unit_name">Uf</span></td><td><span id="frequency_unit_value">[not calculated yet]</span> Hz</td></tr>
+  <tr><td>velocity</td><td><span id="velocity_unit_name">Uv</span></td><td><span id="velocity_unit_value">[not calculated yet]</span> m/s</td></tr>
+</table>
+
+<h1>Base units</h1>
+<article>
+
+<b>Time</b>: 1 <input class="styled" type="text" id="time_unit_name_input" value="Ut"></input> = <input class="styled" type=number id="time_unit_value_input" value=1></input> seconds
+<br><br>
+<b>Length</b>: 1 <input class="styled" type="text" id="length_unit_name_input" value="Ul"></input> = <input class="styled" type=number id="length_unit_value_input" value=1></input> metres
+<br><br>
+<b>Mass</b>: 1 <input class="styled" type="text" id="mass_unit_name_input" value="Um"></input> = <input class="styled" type=number id="mass_unit_value_input" value=1></input> kilograms
+<br><br>
+<input class="styled" type="button" value="calculate units" onclick="calculate_units()"></input>
+
+<!--example Caesium-133 units
+
+tick - 2^32 caesium-133 oscilations = (2^32)/9192631770Hz = 0.4672184640 s
+
+dit - c/9192631770Hz = 32.61225572 mm
+
+mat - mass of 2^80 Cs-133 atoms = 132.9054519588 Da × 2^80 = 0.266803516 kg
+-->
+
+</article>
+<script>
+function calculate_units(){
+  calculate_time();
+  rename_time_units();
+  
+  calculate_length();
+  rename_length_units();
+  
+  calculate_mass();
+  rename_mass_units();
+  
+  calculate_frequency();
+  rename_frequency_units();
+  
+  calculate_velocity();
+  rename_velocity_units();
+}
+
+function calculate_time(){
+  time_value = document.getElementById("time_unit_value_input").value;
+
+  const time_value_elements = document.querySelectorAll('[id="time_unit_value"]');
+  time_value_elements.forEach(el => {
+    el.innerHTML = time_value;
+  });
+}
+function rename_time_units(){
+  time_name = document.getElementById("time_unit_name_input").value;
+  const time_name_elements = document.querySelectorAll('[id="time_unit_name"]');
+  
+  time_name_elements.forEach(el => {
+    el.innerHTML = time_name;
+  });
+}
+
+function calculate_length(){
+  length_value = document.getElementById("length_unit_value_input").value;
+
+  const length_value_elements = document.querySelectorAll('[id="length_unit_value"]');
+  length_value_elements.forEach(el => {
+    el.innerHTML = length_value;
+  });
+}
+function rename_length_units(){
+  length_name = document.getElementById("length_unit_name_input").value;
+  const length_name_elements = document.querySelectorAll('[id="length_unit_name"]');
+  
+  length_name_elements.forEach(el => {
+    el.innerHTML = length_name;
+  });
+}
+
+function calculate_mass(){
+  mass_value = document.getElementById("mass_unit_value_input").value;
+
+  const mass_value_elements = document.querySelectorAll('[id="mass_unit_value"]');
+  mass_value_elements.forEach(el => {
+    el.innerHTML = mass_value;
+  });
+}
+function rename_mass_units(){
+  mass_name = document.getElementById("mass_unit_name_input").value;
+  const mass_name_elements = document.querySelectorAll('[id="mass_unit_name"]');
+  
+  mass_name_elements.forEach(el => {
+    el.innerHTML = mass_name;
+  });
+}
+</script>
+
+<h1>Frequency</h1>
+<article>
+The inverse of the base time unit
+<br><br>
+1 <input class="styled" type="text" id="frequency_unit_name_input" value="Uf"></input> = <frac><frac>1</frac><frac>1 <span id="time_unit_name">Ut</span></frac></frac> = <span id="frequency_unit_value">[not calculated yet]</span> Hz
+</article>
+<script>
+function calculate_frequency(){
+  frequency_value = 1 / document.getElementById("time_unit_value_input").value;
+
+  const frequency_value_elements = document.querySelectorAll('[id="frequency_unit_value"]');
+  frequency_value_elements.forEach(el => {
+    el.innerHTML = frequency_value;
+  });
+}
+function rename_frequency_units(){
+  frequency_name = document.getElementById("frequency_unit_name_input").value;
+  const frequency_name_elements = document.querySelectorAll('[id="frequency_unit_name"]');
+  
+  frequency_name_elements.forEach(el => {
+    el.innerHTML = frequency_name;
+  });
+}
+</script>
+
+<h1>Velocity</h1>
+<article>
+The speed at which you cross one length unit in one time unit
+<br><br>
+1 <input class="styled" type="text" id="velocity_unit_name_input" value="Uv"></input> = <frac><frac>1 <span id="length_unit_name">Ul</span></frac><frac>1 <span id="time_unit_name">Ut</span></frac></frac> = <span id="velocity_unit_value">[not calculated yet]</span> m/s
+</article>
+<script>
+function calculate_velocity(){
+  velocity_value = document.getElementById("length_unit_value_input").value / document.getElementById("time_unit_value_input").value;
+
+  const velocity_value_elements = document.querySelectorAll('[id="velocity_unit_value"]');
+  velocity_value_elements.forEach(el => {
+    el.innerHTML = velocity_value;
+  });
+}
+function rename_velocity_units(){
+  velocity_name = document.getElementById("velocity_unit_name_input").value;
+  const velocity_name_elements = document.querySelectorAll('[id="velocity_unit_name"]');
+  
+  velocity_name_elements.forEach(el => {
+    el.innerHTML = velocity_name;
+  });
+}
+</script>
+
+<h1>Force</h1>
+<article>
+
+A force which, when applied to an object with 1 mass unit of mass, will take 1 unit of time to accelerate it to 1 unit of velocity
+<br><br>
+<!--<frac><frac>1 Uf</frac><frac>1 <span id="mass_unit_name">Um</span></frac></frac> × 1 <span id="time_unit_name">Ut</span> = 1 <span id="velocity_unit_name">Uv</span>
+<br><br>
+<frac><frac>1 Uf</frac><frac>1 <span id="mass_unit_name">Um</span></frac></frac> = <frac><frac>1 <span id="velocity_unit_name">Uv</span></frac><frac>1 <span id="time_unit_name">Ut</span></frac></frac>
+<br><br>-->
+1 Uf = <frac><frac>1 <span id="velocity_unit_name">Uv</span></frac><frac>1 <span id="time_unit_name">Ut</span></frac></frac> × 1 <span id="mass_unit_name">Um</span>
+
+</article>
+
+<h1>Energy</h1>
+<article>
+
+The amount of energy expended when pushing something across a distance of 1 Ul using a force of 1 Uf.
+<br><br>
+1 UE = 1 Uf × 1 Ul
+
+</article>
+
+<h1>Power</h1>
+<article>
+
+1 unit of energy per unit of time
+
+1 UP = <frac> <frac>1 UE</frac><frac>1 Ut</frac> </frac>
+
+</article>
+
+<h1>Pressure</h1>
+<article>
+1 unit of force distributed across a square with side length of 1 unit of length
+
+1 Up = <frac> <frac>1 Uf</frac><frac>1 Ul × 1 Ul</frac> </frac>
+
+</article>
+
+<h1>todo</h1>
+<article>
+todo
+</article>
+
+<h1>todo</h1>
+<article>
+todo
+</article>
+
+</html>
