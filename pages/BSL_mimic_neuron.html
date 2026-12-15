@@ -131,7 +131,10 @@ Each surgery can be expected to take a few hours as the probes <span class="tip"
 The probes are guided by external computers, with the probe leads being used to transmit control signals and power to the probe tips.
 The process at the same time generates a rough map of where each neuron in the brain is from sensor data of the probe tips, but it is not precise enough to determine every neuron connection and its type - these will have to be approximated from the data collected during probe implantation.
 <br><br>
-With about 1 million probes being implanted each kilosecond, plus a few longer stretches where the probes actually have to go in deep inside the brain, the patient can be expected to spend about 9 megaseconds in the operating rig - it should be noted that in principle you could do this in one go, but usually people opt to keep functioning in their daily life, splitting up the process across 300 to 400 separate surgeries performed during sleep, extending the process to about 30Ms total.
+With about 1 million probes being implanted each kilosecond, plus a few longer stretches where the probes actually have to go in deep inside the brain, the patient can be expected to spend about 81 megaseconds in the operating rig - it should be noted that in principle you could do this in one go, but usually people opt to keep functioning in their daily life, splitting up the process across roughly 2500 to 4000 separate surgeries performed during sleep, extending the process to about 243Ms total.
+<!81billion/((1million/ks)×9h) = 2500>
+<!81billion/((1million/ks)×8h) = 2812.5>
+<!100billion/((1million/ks)×7h) = 3968.253968>
 <br><br>
 Alongside the probes, a storage device will also be implanted, from which the patient will have to regularly dump data onto external storage, since the probes will be producing ML training data at around 172TB/s.
 </article>
