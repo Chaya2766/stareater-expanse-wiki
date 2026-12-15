@@ -1,0 +1,54 @@
+<head>
+ <link rel="stylesheet" href="../index.css"></link>
+</head>
+<html class="background2" id="page">
+<article class="warning soft">this page bases on real physics concepts, but handwaves and/or completely makes up the exact implementation details</article>
+<a style="float: right;" target="_blank" href="../index.html?page=pages/testpage.html">link to this page</a>
+
+<h1>Reversible computing</h1>
+<hr>
+
+<img src="../images/placeholder.png" class="basics"></img>
+<article class="basics">
+Reversible computing is a type of computing where no actual bit flips occur, providing a workaround for the fundamentally unavoidable usage of energy that accompanies a bit flip.
+In classical circuits, operations reduce a larger number of possible combinations of inputs into a smaller number of possible outputs, thus entropy is decreased and energy as to be expended.
+In reversible circuits, no such decrease of entropy ocurs, and thus energy does not have to be expended at every step, up until the final result is read out.
+<br><br>
+Practical implementation of this approach allows any operation to incur an energy cost related only to its final output, and not to the internal computation this operation requires.
+</article>
+<hr>
+
+<h1>Rough explanation</h1>
+<img src="../images/4-bit_adder.webp" class="styled right"></img>
+<article>
+An example classic 4-bit adder is shown on the right, which requires 32 NAND gates in its structure.
+The operation returns a single 4-bit number, as such it necessarily performs up to 4 bit flips.
+However, due to the non-reversible nature of classic logic gates, every single one of the internal gates may perform a bit flip as the circuit determines the final output.
+<br><br>
+Every operation made by a reversible gate leaves "garbage data" which is inherently necessary due to how reversible computing works.
+Passing an input through a reversible gate produces a unique output every time - two different inputs are never mapped onto the same output.
+This is what prevents the fall of entropy during computation.
+The limitation is that this data would have to be stored, since erasing it would consume energy and thus negate the benefits.
+<br><br>
+In reversible computing it is possible to "uncompute" performed operations - the outputs are turned back into inputs and no energy is used at all.
+This however means that the actual output of the operation is lost, as if the operation was never performed.
+The trick is to somehow copy the output bits of the operation before uncomputation, thus making them permanent and incurring the energy cost, but only on the output bits, and not all of the intermediate computation that was performed to determine them.
+</article>
+
+<br class="division">
+<table class="styled centered">
+  <tr><th colspan=14>operations to bit flips cheat sheet for n-bit integers and fixed-point variables</th></tr>
+  <tr><th colspan=7>Classical</th><th colspan=7>Reversible</th></tr>
+  <tr><td></td> <td>num. bit flips</td><td>4</td><td>8</td><td>16</td><td>32</td><td style="border-right: 1px solid white;">64</td> <td></td><td>num. bit flips</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td></tr>
+  <tr><td>addition/substraction</td> <td>9n-4</td><td>32</td><td>68</td><td>140</td><td>284</td><td style="border-right: 1px solid white;">572</td><td>addition/substraction</td> <td>n</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td></tr>
+  <tr><td>multiplication</td> <td>11n<sup>2</sup>-13n</td><td>124</td><td>600</td><td>2608</td><td>10 848</td><td style="border-right: 1px solid white;">44 224</td><td>multiplication</td> <td>n</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td></tr>
+  <tr><td>division</td> <td>?</td><td>?</td><td>?</td><td>?</td><td>?</td><td style="border-right: 1px solid white;">?</td><td>division</td> <td>n</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td></tr>
+  <tr><td>Multiply-Accumulate</td> <td>11n<sup>2</sup>-4n-4</td><td>156</td><td>668</td><td>2748</td><td>11 132</td><td style="border-right: 1px solid white;">44 796</td> <td>Multiply-Accumulate</td> <td>n</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td></tr>
+</table>
+
+<h1>Practical implementations</h1>
+<article>
+Most reversible computing implementations rely on quantum computing
+</article>
+
+</html>
