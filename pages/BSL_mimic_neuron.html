@@ -131,21 +131,49 @@ Each surgery can be expected to take a few hours as the probes <span class="tip"
 The probes are guided by external computers, with the probe leads being used to transmit control signals and power to the probe tips.
 The process at the same time generates a rough map of where each neuron in the brain is from sensor data of the probe tips, but it is not precise enough to determine every neuron connection and its type - these will have to be approximated from the data collected during probe implantation.
 <br><br>
-With about 1 million probes being implanted each kilosecond, plus a few longer stretches where the probes actually have to go in deep inside the brain, the patient can be expected to spend about 81 megaseconds in the operating rig - it should be noted that in principle you could do this in one go, but usually people opt to keep functioning in their daily life, splitting up the process across roughly 2500 to 4000 separate surgeries performed during sleep, extending the process to about 243Ms total.
+For relatively noninvasive implantation small sections of the skull can be opened one at a time. With about 1 million probes being implanted each kilosecond, plus a few longer stretches where the probes actually have to go in deep inside the brain, the patient can be expected to spend about 81 megaseconds in the operating rig - it should be noted that in principle you could do this in one go, but usually people opt to keep functioning in their daily life, splitting up the process across roughly 2500 to 4000 separate surgeries performed during sleep, extending the process to about 243Ms total.
 <!81billion/((1million/ks)×9h) = 2500>
 <!81billion/((1million/ks)×8h) = 2812.5>
 <!100billion/((1million/ks)×7h) = 3968.253968>
 <br><br>
 In patients where larger surface area of the brain can be accessed the implantation rate could be increased.
-In case where the full surface area of the entire brain is available to as much as 11.3 million probes per kilosecond, shortening the total operation time to about 7.2 Ms, roughly 222 to 352 overnight surgeries.
+In case where the full surface area of the entire brain is available to as much as 40 million probes per kilosecond, shortening the total operation time to about 2.15 Ms, roughly 66 to 100 overnight surgeries.
 <!basically I assumed each implantation instrument requires 1 mm2 of area and implants 1 probe per second, which gives 1 million per kilosecond if 10cm2 is available>
 <!volume of human brain is about 1200cm3, (1200cm3)^(2/3)=112.924cm2>
-<!81billion/(11.3million/ks) = 7.168141593 Ms>
-<!81billion/((11.3million/ks)×9h) = 221.24>
-<!100billion/((11.3million/ks)×7h) = 351.1729175>
+<!86billion/(40million/ks) = 2.15 Ms>
+<!86billion/((40million/ks)×9h) = 66.35802469>
+<!100billion/((40million/ks)×7h) = 99.20634921>
 <br><br>
 Alongside the probes, a storage device will also be implanted, from which the patient will have to regularly dump data onto external storage, since the probes will be producing ML training data at around 172TB/s.
+<br><br>
+<input type="number" value=8 size=2 class="styled" oninput="calculate_num_surgeries()" id="hours_per_night_input"></input> hours of operation each night with <input type="number" value=2.5 size=2 class="styled" oninput="calculate_num_surgeries()" id="percentage_of_brain_exposed_input"></input>% of brain area exposed means roughly <span id="num_surgeries">[num_surgeries]</span> total overnight surgeries would be required to implant all probes.
 </article>
+<script>
+calculate_num_surgeries();
+function calculate_num_surgeries(){
+  human_brain_volume = 1200;//cm3
+  human_brain_radius = Math.sqrt(human_brain_volume * (3/4) / Math.PI);//sphere volume to radius
+  human_brain_surface_area = 4 * Math.PI * Math.pow(human_brain_radius,2);//sphere radius to surface area
+  
+  percentage_of_brain_exposed = document.getElementById("percentage_of_brain_exposed_input").value * 1;
+  area_in_use = human_brain_surface_area * percentage_of_brain_exposed / 100;
+  
+  console.log("(using spherical approximation) human brain volume: "+human_brain_volume+"cm3 , human brain radius:"+human_brain_radius+"cm , human brain surface area: "+human_brain_surface_area+"cm2 , surface area in use: "+area_in_use+"cm2");
+  
+  implantation_instrument_area_requited = 0.09;//assuming each implantation arm is 3mm across
+  implantation_rate_per_instrument = 1;//Hz - estimated based on neuralink machine which implants at about 0.666Hz
+  total_instruments_used = Math.floor(area_in_use / implantation_instrument_area_requited);
+  total_implantation_rate = total_instruments_used * implantation_rate_per_instrument;
+  seconds_operation_time_per_night = document.getElementById("hours_per_night_input").value * 3600;
+  total_implanted_per_night = total_implantation_rate * seconds_operation_time_per_night;
+  
+  console.log("number of implantation arms used:"+total_instruments_used+" , total implantation rate: "+total_implantation_rate+" probes per second")
+  
+  human_brain_number_of_neurons = 86e9;
+  surgeries_needed = human_brain_number_of_neurons / total_implanted_per_night;
+  document.getElementById("num_surgeries").innerHTML = Math.ceil(surgeries_needed);
+}
+</script>
 
 <hr>
 
