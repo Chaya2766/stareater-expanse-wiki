@@ -1,0 +1,121 @@
+<head>
+ <link rel="stylesheet" href="../index.css"></link>
+</head>
+<html class="background2" id="page">
+<article class="warning">this warning lets the reader know something important about the page. If this sentence is still here on a page different than the testpage.html then I forgot to change it while making a new page.</article>
+<a style="float: right;" target="_blank" href="../index.html?page=pages/testpage.html">link to this page</a>
+
+<h1>Serenityhome</h1>
+<hr>
+
+<img src="../images/serenityhome.webp" class="basics"></img>
+<article class="basics">
+Twin O'Neill Cylinders located in the <a href="finespun.html">Finespun</a> settlement including a living section, an industrial section and an extensive compute grid.
+<br><br>
+It is equipped with a large <a href="ftt_microwave_phased_array.html">microwave phased array</a> capable of receiving up to 39GW of power from Finespun's swarm of <a href="ftt_GaAs_photovoltaics.html">concentrated solar arrays</a>.
+<br><br>
+Serenityhome also contains the main medical treatment facility that serves the entire Finespun settlement for any cases that can't be solved with a medkit, and also serves as <a href="patricia_whateverweaver.html">Patricia</a>'s <a href="respawn_machine.html">respawn</a> point.
+</article>
+<hr>
+
+<h1>Serenity</h1>
+<img src="../images/serenityhome_roads.webp" class="styled right"></img>
+<table class="styled left">
+<tbody><tr><th colspan="2">summary habitat data table</th></tr>
+<tr>
+  <td>Habitat radius</td>
+  <td id="table_hab_radius">500 m</td>
+</tr>
+<tr>
+  <td>Habitat length</td>
+  <td id="table_hab_length">5000 m</td>
+</tr>
+<tr>
+  <td class="tip" tip="Amount of mass per area of hull, relevant to radiation shielding. At 10 000 kg/m^2 the habitat hull provides radiation shielding equivalent to earth's atmosphere.">Aerial density</td>
+  <td id="table_hab_aerial_density">10000.000 kg/m<sup>2</sup></td>
+</tr>
+<tr>
+  <td>Habitat mass</td>
+  <td id="table_hab_mass">157079632679.490 kg</td>
+</tr>
+<tr>
+  <td>Internal volume</td>
+  <td id="table_hab_volume">3665191429.188 m<sup>3</sup></td>
+</tr>
+<tr>
+  <td>Hull thickness</td>
+  <td id="table_hab_hull_thickness">1.29032 m</td>
+</tr>
+<tr>
+  <td>Provided centrifugal gravity</td>
+  <td id="table_hab_gravity">4.000 m/s<sup>2</sup> (0.408g )</td>
+</tr>
+<tr>
+  <td>Internal atmospheric pressure</td>
+  <td id="table_hab_pressure">21000 Pa (0.207 atm / 1 <a href="finespun_standard_environment.html">ox</a> )</td>
+</tr>
+<tr>
+  <td>Provided living area</td>
+  <td id="table_hab_useable_area">12566370.614 m<sup>2</sup></td>
+</tr>
+<tr>
+  <td>Time to complete a rotation</td>
+  <td id="table_hab_rotation_time">70.248 s</td>
+</tr>
+<tr>
+  <td class="tip" tip="the number of times that the stress in the habitat would have to increase above what is already caused by its own rotation before it breaks - if the safety factor of a habitat is 3, that would mean the stress that it experiences from its own rotation and rated atmospheric pressure is 3 times less than what is required to break it">Safety factor</td>
+  <td id="table_hab_safety_factor"><!3.652>8.461</td>
+</tr>
+<tr>
+  <td><span class="tip" tip="Because the habitat is spinning and 'up' points towards the axis of rotation, vertical movement results in apparent sideways acceleration, because things closer to the axis of rotation move slower, and things further away faster. To apply this parameter say for example it says '0.25 Hz', that means if you move one metre down, you gain apparent 0.25 m/s of velocity sideways. See fictitious forces section on the rotating habitats page for detailed explanation.">Coriolis force strength</span></td>
+  <td id="table_hab_coriolis_strength">0.08944 Hz</td>
+</tr>
+<!--
+<tr>
+  <td class="tip" tip="the amount of added mass (eg. cargo, people, buidlings, other infrastructure) that can be added to the habitat before it breaks">Internal carrying capacity</td>
+  <td id="table_hab_carrying_capacity">-</td>
+</tr>
+-->
+</tbody></table>
+<article>
+Serenity is the livingspace section of Serenityhome.
+It is divided into 12 squares 1km by 1km exactly, with the space inbetween acting as roads.
+One of the sections is dedicated to food production as a farmland made from reprocessed asteroid regolith, growing various common <a href="engineered_crops.html">engineered crops</a> to sustain the very small organic population of the habitat.
+The other sections are dedicated to largely whatever Serendipity and her divergents thought was needed or wanted at some point.
+<br><br>
+There isn't strictly speaking a transport network in the modern sense - instead of trains or other integrated transport infrastructure the habitat uses the much older approach of simply laying down a grid of completely inert roads and using vehicles that are fully disconnected from the habitat.
+<br><br>
+The internal volume of the habitat is filled with pure oxygen at 0.21 bar, providing exactly as much oxygen as a standard oxygen-nitrogen atmosphere, just without the nitrogen.
+The full 1 bar oxygen-nitrogen atmosphere is reserved for smaller interior spaces due to cost and is something of a luxury here, as it would actually be very expensive to fill the entire habitat with the mix, compared to pure oxygen which is simply a waste product of refining asteroid material.
+In the event that the habitat were to be filled with full 1 bar of pressure, it would still maintain a 3.652 safety factor.
+<br><br>
+
+</article>
+
+<hr>
+
+<h1>Order</h1>
+<article>
+Order is the second O'Neill cylinder in the pair, and is filled with industrial infrastructure, primarily for refining asteroid material into useable raw resources, and also for producing various goods from those resources.
+Serendipity's willingness to construct complex manufacturing chains greatly diversified the range of what could be produced locally at Finespun compared to the toolset Felicity sticks with.
+<br><br>
+This side of the habitat also contains a lot of the power infrastructure such as batteries and additional power generation infrastructure for times when power received through the phased microwave array is insufficient or temporarily lost.
+</article>
+
+<h1>Bliss</h1>
+<article>
+Bliss is the <a href="computation.html#homomorphic_encryption">homomorphic</a> compute grid spanning both Order and Serenity, as well as the set of software and protocols that enable interacting with it.
+People with access keys and the right software can delegate computing tasks to the grid in such a way that the exact details of what is being computed remain unknown to it.
+Such tasks can include as much as runing one's entire brain on the grid.
+As a rule of thumb running any well-optimized program on the grid in encrypted form is &approx;10 times more expensive than just running it plainly on owned hardware, but in bad cases programs might end up with 6 orders of magnitude overhead or simply be incompatible.
+<br><br>
+It doesn't allow virtual beings to completely offload themselves onto the grid since this implementation of homomorphic encryption fundamentally can't handle if statements, which means that a control device running an unencrypted program is still necessary to make actual decisions based on the data, whereas the compute grid's purpose is primarily just executing chains of matrix operations on vast matrices very quickly without needing to actually receive the unencrypted data.
+<br><br>
+At peak usage the grid consumes 25GW of power <!civic-3 chip> and provides <span class="tip" tip="Including overhead - eg. a well optimized program that requires 1e10 bit flips per second and fits the 10× overhead rule of thumb would take up roughly 1e11 bit/s on the grid.">2E38 bit/s</span> of fliprate capacity (energy use &approx; 1.25e-18J/bit).
+<!--One of the main constraints is communication speed across the habitat, which limits the grid to about <!c/10km = 29 979 Hz> 25 000 requests per second per device, meaning that for example a human upload whose brain emulation needs to be computed 1000 times every second would be limited to running no faster than 25× faster than realtime speed.-->
+<br><br>
+It also runs an augmented reality overlay for anyone willing and capable of using it, mainly used for small convenience tasks like virtual sticky notes and navigation.
+In some places of the habitat all aesthetic aspects have been offloaded to the augmented reality system, leaving the physical reality entirely dedicated to functional aspects.
+</article>
+
+</html>
