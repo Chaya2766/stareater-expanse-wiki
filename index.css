@@ -764,6 +764,31 @@ details[open].thread summary{
   font-size: 125%;
 }
 
+/*NESTED DIALOGUE*/
+/*example use included in testpage.html*/
+
+.nested_dialogue, .nested_dialogue details{
+	border-left: 3px solid white;
+	padding: 2px;
+	margin: 4px;
+}
+.nested_dialogue[open], .nested_dialogue details[open]{
+	border-left: 3px solid #0FF;
+}
+
+.nested_dialogue summary{
+	border: 2px solid white;
+	border-radius: 5px;
+	padding: 5px;
+	width: max-content;
+	background-color: #000;
+}
+
+.nested_dialogue[open] > summary, .nested_dialogue details[open] > summary{
+	border: 2px solid #0FF;
+	background-color: #222;
+}
+
 /*FINESPUN CALENDAR*/
 
 .daycell{
