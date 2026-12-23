@@ -1,0 +1,138 @@
+<head>
+ <link rel="stylesheet" href="../index.css"></link>
+</head>
+<html class="background2" id="page">
+<article class="warning">This page will very likely never be completed because I am not a lawyer and fully writing up the text of such a waiver would be it's own whole job. Doesn't stop me from trying.</article>
+<a style="float: right;" target="_blank" href="../index.html?page=pages/testpage.html">link to this page</a>
+
+<h1>Serenityhome Habitation License</h1>
+<hr>
+
+<img src="../images/card_placeholder.png" class="basics"></img>
+<article class="basics">
+A document signed by <a href="serendipity.html">Serendipity Whateverweaver</a> whenever she accepts a visitor to <a href="serenityhome.html">Serenityhome</a>.
+<br><br>
+It lifts certain restrictions, allowing the recipient of such a license to live within the habitat without violating restrictions that outsiders are subject to.
+</article>
+<hr>
+
+<div style="margin: 20px; padding: 30px; background-color: black; border: 1px solid white;">
+
+<h1>Serenityhome habitation license (tier 1)</h1>
+<h3>license number: <span id="license_number" onclick="reroll_license_number()">[click to reroll number]</span></h3>
+<br>
+<article>
+Signing of this document by Serendipity Whateverweaver 7ZEYkEgS4FeIEPKSruTpba confirms the availability of the specified objects and functions in the Serenityhome habitat for the benefit of <input class="styled" type="text" value="BENEFICIARY" id="beneficiary_name"></input>.
+This license will no longer be valid past unix time <input class="styled" type="text" placeholder="00 000 000 000" id="expiration_date"></input> seconds.
+</article>
+
+<h3>Terms</h3>
+<ol>
+  <li><span id="beneficiary_name_fillin_space">BENEFICIARY</span> - recipient of this license</li>
+  <li>Serenityhome - The entire habitat, encompassing the Serenity habitat, Order and the Bliss network</li>
+  <li>Serenity / Serenity habitat - habitable section of the broader Serenityhome habitat</li>
+  <li>Order / Order habitat - industrial section of the broader Serenityhome habitat</li>
+  <li>Bliss / Bliss network - computing grid present throughout the broader Serenityhome habitat</li>
+</ol>
+
+<h3>Clarifications</h3>
+<ol>
+  <li>This document DOESN'T compel <span id="beneficiary_name_fillin_space">BENEFICIARY</span> to any action, or place any new restrictions that would not have already been in effect.</li>
+  <li>The signing of this document DOESN'T automatically transfer ownership over any mentioned objects to <span id="beneficiary_name_fillin_space">BENEFICIARY</span>.</li>
+  <li><span id="beneficiary_name_fillin_space">BENEFICIARY</span> DOESN'T become responsible for maintenance of the mentioned objects.</li>
+  <li><span id="beneficiary_name_fillin_space">BENEFICIARY</span> ISN'T required to make use of, or in any way interact, with the objects that are made available to them.</li>
+</ol>
+
+<h3>Allowances</h3>
+<ol>
+  <li>
+  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is allowed to be present in (and make use of) house number <input class="styled" type="text" placeholder="00 000" id="house_number"></input> located in Serenity habitat.
+  Presence is allowed to occur directly or via the use of a remote body.
+  </li>
+  <li>
+  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is allowed to be present inside the Serenity habitat.
+  Presence is allowed to occur directly or via the use of a remote body.
+  </li>
+  <li>
+  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is allowed to claim one supply package of each listed type [<span class="tip" tip="b=bio 1=basic : basic supplies for sustainance of organic beings such as food and water">b1</span>, <span class="tip" tip="g=gear 1=basic : basic gear for organic beings, such as clothing">g1</span>] every 100 kiloseconds, either in person at a distribution center in Serenity habitat or remotely using the key and tools provided through the Bliss network.
+  Once claimed, the supply package becomes property of <span id="beneficiary_name_fillin_space">BENEFICIARY</span>.
+  Supply packages do not become property of <span id="beneficiary_name_fillin_space">BENEFICIARY</span> until claimed.
+  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is not responsible for ensuring that they do not claim packages faster than allowed, as attempts to claim packages will be refused until the stated period had passed since claiming the last package of that type.
+  </li>
+  <li>
+  It is allowed for <span id="beneficiary_name_fillin_space">BENEFICIARY</span> to accesses the Bliss network and request a new access key to be generated using the license number.
+  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is allowed to use the key received in this manner.
+  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is not obligated to cease using the key after the license validity end date, as the key will automatically expire and cease to work past that time.
+  </li>
+</ol>
+
+<h3>Void conditions</h3>
+<article>
+The license is not valid if any of the following occur:
+
+<ol>
+  <li><span id="beneficiary_name_fillin_space">BENEFICIARY</span> is expelled from the Serenityhome habitat before the license validity end date</li>
+  <li><span id="beneficiary_name_fillin_space">BENEFICIARY</span> refuses the license</li>
+  <li>Bliss network access key associated with the license is found to be publicly available</li>
+</ol>
+
+</article>
+
+</div>
+
+<input class="styled" type="button" onclick="fill_license()" value="fill license with text from inputs"></input>
+
+<script>
+reroll_license_number();
+
+function toBase62(num) {
+  const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+  if(num === 0){ return '0'; }
+  let result = '';
+  while (num > 0) {
+    result = chars[num % 62] + result;
+    num = Math.floor(num / 62);
+  }
+return result;
+}
+
+function reroll_license_number(){
+    new_uid_raw_integer = Math.floor(Math.random()*Math.pow(2,256));
+    new_uid = toBase62(new_uid_raw_integer);
+    
+    while(new_uid.length < 43){ new_uid = "0" + new_uid; }
+    
+    document.getElementById("license_number").innerHTML = new_uid;
+}
+
+function replace_input_with_span(inputId){
+  const input = document.getElementById(inputId);
+  if (!input) return;
+
+  // Create a span containing the text from the input
+  const span = document.createElement('span');
+  span.textContent = input.value;
+
+  // Swap the input element for the span
+  input.replaceWith(span);
+}
+
+function fill_license(){
+  var beneficiary_name = document.getElementById('beneficiary_name').value;
+  var expiration_date = document.getElementById('expiration_date').value;
+  var house_number = document.getElementById('house_number').value;
+  
+  replace_input_with_span('beneficiary_name');
+  
+  const beneficiary_name_fillin_spaces = document.querySelectorAll('[id="beneficiary_name_fillin_space"]');
+  beneficiary_name_fillin_spaces.forEach(el => {
+    el.innerHTML = beneficiary_name;
+  });
+  
+  replace_input_with_span('expiration_date');
+  
+  replace_input_with_span('house_number');
+}
+</script>
+
+</html>
