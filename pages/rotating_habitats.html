@@ -155,6 +155,10 @@ function autocalc(){
   acceleration = document.getElementById("hab_acceleration").value;
   if(debug_log)console.log(radius,time,acceleration);
   
+  if(document.querySelector('input[name="autocalc"]:checked') === null){
+    document.getElementById("time_autocalc").checked = true;
+  }//this automatically selects time if user started typing in values before picking which should be autocalculated
+  
   selected = document.querySelector('input[name="autocalc"]:checked').id;
   
   if(debug_log)console.log(selected);
