@@ -929,3 +929,29 @@ name:before{
 name:after{
   content: ">";
 }
+
+/*for printing purposes*/
+@media print{
+
+  .unprintable{
+    visibility: hidden;
+  }
+
+  div.print_target{
+    visibility: visible;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 160mm;
+  }
+  
+  div.print_target > .pagebreak, div.print_target pagebreak {
+    break-before: page;
+    page-break-before: always; /* fallback for older browsers */
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+}

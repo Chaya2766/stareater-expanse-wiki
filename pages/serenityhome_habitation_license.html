@@ -16,14 +16,16 @@ It lifts certain restrictions, allowing the recipient of such a license to live 
 </article>
 <hr>
 
-<div style="margin: 20px; padding: 30px; background-color: black; border: 1px solid white;">
+<div style="margin: 20px; padding: 30px; background-color: black; border: 1px solid white;" id="license">
 
-<h1>Serenityhome habitation license (tier 1)</h1>
+<h1>Serenityhome habitation license<br>(tier 1)</h1>
 <h3>license number: <span id="license_number" onclick="reroll_license_number()">[click to reroll number]</span></h3>
 <br>
 <article>
 Signing of this document by Serendipity Whateverweaver 7ZEYkEgS4FeIEPKSruTpba confirms the availability of the specified objects and functions in the Serenityhome habitat for the benefit of <input class="styled" type="text" value="BENEFICIARY" id="beneficiary_name"></input>.
 This license will no longer be valid past unix time <input class="styled" type="text" placeholder="00 000 000 000" id="expiration_date"></input> seconds.
+<br><br>
+For verifying the license's validity use the digital PDF version of this document and the corresponding digital signature generated on that file by Serendipity Whateverweaver 7ZEYkEgS4FeIEPKSruTpba.
 </article>
 
 <h3>Terms</h3>
@@ -42,6 +44,8 @@ This license will no longer be valid past unix time <input class="styled" type="
   <li><span id="beneficiary_name_fillin_space">BENEFICIARY</span> DOESN'T become responsible for maintenance of the mentioned objects.</li>
   <li><span id="beneficiary_name_fillin_space">BENEFICIARY</span> ISN'T required to make use of, or in any way interact, with the objects that are made available to them.</li>
 </ol>
+
+<span class="pagebreak"></span>
 
 <h3>Allowances</h3>
 <ol>
@@ -89,13 +93,13 @@ The license is not valid if any of the following occur:
   </li>
 </ol>
 
-Remaining within the habitat without a valid license will result in expulsion.
-
+Remaining within the Serenityhome habitat without a valid license will result in expulsion.
 </article>
 
 </div>
 
 <input class="styled" type="button" onclick="fill_license()" value="fill license with text from inputs"></input>
+<input class="styled" type="button" onclick="print_license()" value="print this license"></input>
 
 <script>
 reroll_license_number();
@@ -152,7 +156,25 @@ function fill_license(){
   });
   
   replace_input_with_span('house_number');
+  
+  //var full_code = document.getElementById('license').innerHTML;
+  //document.getElementById('license_full_code').textContent = full_code;
+  //sha512Hex(full_code).then(X => document.getElementById('license_hash').innerHTML = X);//async functions are weird but this is surprisingly clear
 }
+
+function print_license(){
+  document.getElementById('page').classList.add("unprintable");
+  document.getElementById('license').classList.add("print_target");
+  window.print();
+  document.getElementById('page').classList.remove("unprintable");
+  document.getElementById('license').classList.remove("print_target");
+}
+
+//async function sha512Hex(message) {
+//  const bytes = new TextEncoder().encode(message);
+//  const hash = await crypto.subtle.digest('SHA-512', bytes);
+//  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+//}
 </script>
 
 </html>
