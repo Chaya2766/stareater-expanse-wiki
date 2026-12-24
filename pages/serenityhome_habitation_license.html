@@ -47,22 +47,23 @@ This license will no longer be valid past unix time <input class="styled" type="
 <ol>
   <li>
   <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is allowed to be present in (and make use of) house number <input class="styled" type="text" placeholder="00 000" id="house_number"></input> located in Serenity habitat.
-  Presence is allowed to occur directly or via the use of a remote body.
-  </li>
-  <li>
-  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is allowed to be present inside the Serenity habitat.
+  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is allowed to be present in outdoor areas of the Serenity habitat.
   Presence is allowed to occur directly or via the use of a remote body.
   </li>
   <li>
   <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is allowed to claim one supply package of each listed type [<span class="tip" tip="b=bio 1=basic : basic supplies for sustainance of organic beings such as food and water">b1</span>, <span class="tip" tip="g=gear 1=basic : basic gear for organic beings, such as clothing">g1</span>] every 100 kiloseconds, either in person at a distribution center in Serenity habitat or remotely using the key and tools provided through the Bliss network.
   Once claimed, the supply package becomes property of <span id="beneficiary_name_fillin_space">BENEFICIARY</span>.
   Supply packages do not become property of <span id="beneficiary_name_fillin_space">BENEFICIARY</span> until claimed.
-  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is not responsible for ensuring that they do not claim packages faster than allowed, as attempts to claim packages will be refused until the stated period had passed since claiming the last package of that type.
+  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is not responsible for ensuring that they do not claim packages faster than allowed, as attempts to claim packages will be refused until the stated period had passed since the previous time claiming a package of that type.
   </li>
   <li>
   It is allowed for <span id="beneficiary_name_fillin_space">BENEFICIARY</span> to accesses the Bliss network and request a new access key to be generated using the license number.
   <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is allowed to use the key received in this manner.
   <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is not obligated to cease using the key after the license validity end date, as the key will automatically expire and cease to work past that time.
+  </li>
+  <li>
+  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> is allowed to deposit their unwanted property at the reclamation center.
+  Any property deposited at the reclamation center together with an unclaiming statement ceases to be property of <span id="beneficiary_name_fillin_space">BENEFICIARY</span>.
   </li>
 </ol>
 
@@ -71,10 +72,24 @@ This license will no longer be valid past unix time <input class="styled" type="
 The license is not valid if any of the following occur:
 
 <ol>
-  <li><span id="beneficiary_name_fillin_space">BENEFICIARY</span> is expelled from the Serenityhome habitat before the license validity end date</li>
-  <li><span id="beneficiary_name_fillin_space">BENEFICIARY</span> refuses the license</li>
-  <li>Bliss network access key associated with the license is found to be publicly available</li>
+  <!-- Need to work on this one a little more, how exactly is it decided what damage was caused by them? And more importantly, do I even need this? I think the answer is no, for a Tier 1 license, Serendipity is likely thoroughly capable of controlling these visitors enough to prevent unacceptable levels of damage.
+  <li>
+  <span id="beneficiary_name_fillin_space">BENEFICIARY</span> causes total damage to the habitat (accumulated over the course of the license's validity) with repair costs exceeding one or more of: [10 000 tonnes of material, 15 Terajoules of energy, 4 million <a href="embercold_region_economy.html">$e</a> or 10Ms of total sapient labor].
+  </li>
+  -->
+  <li>
+  Bliss network access key associated with the license is found to be publicly available.
+  The key is considered publicly available if it can be acquired from networks external to the Serenityhome habitat.
+  </li>
+  <li>
+  A license revokation statement exists which fulfills all of: [matches this license's number, is signed by Serendipity Whateverweaver 7ZEYkEgS4FeIEPKSruTpba, is at least 100 kiloseconds old]
+  </li>
+  <li>
+  Current unix time is greater than <span id="expiration_date_fillin_space">EXPIRATION DATE</span>.
+  </li>
 </ol>
+
+Remaining within the habitat without a valid license will result in expulsion.
 
 </article>
 
@@ -130,6 +145,11 @@ function fill_license(){
   });
   
   replace_input_with_span('expiration_date');
+  
+  const expiration_time_fillin_spaces = document.querySelectorAll('[id="expiration_date_fillin_space"]');
+  expiration_time_fillin_spaces.forEach(el => {
+    el.innerHTML = expiration_date;
+  });
   
   replace_input_with_span('house_number');
 }
