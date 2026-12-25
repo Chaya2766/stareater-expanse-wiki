@@ -931,6 +931,11 @@ name:after{
 }
 
 /*for printing purposes*/
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
 @media print{
 
   .unprintable{

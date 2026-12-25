@@ -1,0 +1,238 @@
+<head>
+ <link rel="stylesheet" href="../index.css"></link>
+</head>
+<html class="background2" id="page">
+<article class="warning">this warning lets the reader know something important about the page. If this sentence is still here on a page different than the testpage.html then I forgot to change it while making a new page.</article>
+<a style="float: right;" target="_blank" href="../index.html?page=pages/lamport_signatures.html">link to this page</a>
+
+<h1>Lamport signatures</h1>
+<hr>
+
+<img src="../images/card_placeholder.png" class="basics"></img>
+<article class="basics">
+A public key cryptographic scheme devised in the first gigasecond of <a href="unix_time.html">unix time</a> which proved so robust that it had not been broken through all the gigaseconds since then.
+<br><br>
+The strength of a particular key relies entirely on the chosen cryptographic hash function, and this scheme has the most notable drawback that a key can only be used once to sign a piece of data, because every signing reveals a part of the private key.
+<br><br>
+This page contains an interactive demo that allows keys and signatures to be generated based on the SHA-256 hash function.
+Note that it does not follow any standard or convention I know of as it is merely a demonstration.
+</article>
+
+<hr>
+
+<h1>Steps to generate a signature</h1>
+<article>
+First you need to generate your private key - it is a set of 256 pairs of large random numbers.
+In my implementation you can generate the key either randomly (by pressing the regenerate button at the top of the private key table) or deterministically from your own data.
+<br><br>
+Then you need to generate your public key - it is a set of 256 hashes, each hash corresponding to a number in the private key.
+<br><br>
+Once you've done both, type/paste in a message you want to sign and click sign.
+<br><br>
+You will see the hash of that message in hexadecimal and binary form.
+On the private key table you will see that the numbers which got revealed are marked in red.
+<br><br>
+Notice how the bits of the hash correspond to which numbers got revealed.
+That is what makes the signature clearly match the message.
+<br><br>
+You should only ever sign one message with one lamport key, but my implementation does not prevent you from reusing the key so that you can see what happens.
+You will see that if you sign more than one message, you will end up revealing both number a and number b from some pairs.
+As long as you sign only once, you only reveal one number from each pair, which is safe because there exists only one hash that matches all of the revealed numbers.
+</article>
+
+<hr>
+
+<textarea placeholder="message to be signed should be pasted here" class="styled" id="message" cols=60 rows=10></textarea>
+<br>
+<input class="styled" type="button" value="sign" onclick="sign_message()"></input>
+
+<article>
+message hash : <article id="message_hash_hex" style="max-width: 64ch; font-family: monospace; overflow-wrap: anywhere;"></article>
+<br>
+message hash binary : <article id="message_hash_bin" style="max-width: 64ch; font-family: monospace; overflow-wrap: anywhere;"></article>
+<br>
+lamport signature from the generated private key :
+<br><br>
+<textarea class="styled" id="message_lamport_signature_textarea" style="font-size: 75%;" cols=96 rows=32></textarea>
+<br><br>
+TODO: verify signature
+</article>
+
+<hr>
+
+<input class="styled" type="button" value="Generate private key from data below" onclick="generate_private_key_from_data()"></input>
+<br>
+<textarea placeholder="If you click the button above, a lamport private key will be generated from whatever you typed or pasted into this box" class="styled" id="key_source_data" cols=60 rows=10></textarea>
+
+<hr>
+
+  <table class="styled left" style="font-size: 75%; font-family:monospace;">
+    <tbody id="private_key">
+      <tr style="font-size: 200%;"><th colspan=3>private key <input class="styled" type="button" onclick="regenerate_private_key()" value="regenerate"></input> </th></tr>
+      <tr style="font-size: 200%;"><th>i</th><th>number a</th><th>number b</th></tr>
+      <tr><td>0</td><td id="private_number_a0">115792089237316195423570985008687907853269984665640564039457584007913129639936</td><td id="private_number_b0">115792089237316195423570985008687907853269984665640564039457584007913129639936</td></tr>
+    </tbody>
+  </table>
+  
+  <table class="styled left" style="font-size: 75%; font-family:monospace;">
+    <tbody id="public_key">
+      <tr style="font-size: 200%;"><th colspan=3>public key <input class="styled" type="button" onclick="regenerate_public_key()" value="regenerate"></input> </th></tr>
+      <tr style="font-size: 200%;"><th>i</th><th>hash a</th><th>hash b</th></tr>
+      <tr><td>0</td><td id="public_hash_a0">115792089237316195423570985008687907853269984665640564039457584007913129639936</td><td id="public_hash_b0">115792089237316195423570985008687907853269984665640564039457584007913129639936</td></tr>
+    </tbody>
+  </table>
+
+<script>
+
+async function generate_private_key_from_data(){
+  const data = document.getElementById('key_source_data').value;
+  if(data){
+    for( var i = 0; i < 256; i++){
+      const hash_ai = await sync_text_hash_hex(message+"a"+i);
+      const hash_bi = await sync_text_hash_hex(message+"b"+i);
+      const dec_ai = BigInt("0x" + hash_ai).toString(10);
+      const dec_bi = BigInt("0x" + hash_bi).toString(10);
+      var missing_slot = false;
+      
+      private_number_field_ai = document.getElementById("private_number_a"+i);
+      private_number_field_bi = document.getElementById("private_number_b"+i);
+      if(private_number_field_ai){
+        if(private_number_field_bi){
+          private_number_field_ai.innerHTML = dec_ai;
+          private_number_field_bi.innerHTML = dec_bi;
+        } else {
+          missing_slot = true;
+        }
+      } else {
+        missing_slot = true;
+      }
+      if(missing_slot){
+        newslot = document.createElement("tr");
+        newslot.innerHTML = "<td>"+i+"</td><td id=\"private_number_a"+i+"\">-</td><td id=\"private_number_b"+i+"\">-</td>";
+        document.getElementById("private_key").appendChild(newslot);
+        i -= 1;
+      }
+    }
+  } else {
+    document.getElementById('key_source_data').value = "you need to actually put something in here for deterministic key generation to work."
+  }
+}
+
+function regenerate_private_key(){
+  for( var i = 0; i < 256; i++){
+    var missing_a_slot = false;
+    var missing_b_slot = false;
+    private_number_field_ai = document.getElementById("private_number_a"+i);
+    if(private_number_field_ai){
+      private_number_field_ai.innerHTML = random256BigInt();
+    } else {
+      missing_a_slot = true;
+    }
+    private_number_field_bi = document.getElementById("private_number_b"+i);
+    if(private_number_field_bi){
+      private_number_field_bi.innerHTML = random256BigInt();
+    } else {
+      missing_b_slot = true;
+    }
+    
+    if(missing_a_slot && missing_b_slot){
+      newslot = document.createElement("tr");
+      newslot.innerHTML = "<td>"+i+"</td><td id=\"private_number_a"+i+"\">-</td><td id=\"private_number_b"+i+"\">-</td>";
+      document.getElementById("private_key").appendChild(newslot);
+      i -= 1;
+    }
+  }
+}
+
+function regenerate_public_key(){
+  for( var i = 0; i < 256; i++){
+    var missing_a_slot = false;
+    var missing_b_slot = false;
+    private_number_field_ai = document.getElementById("private_number_a"+i);
+    if(private_number_field_ai){
+      const public_hash_field_ai = document.getElementById("public_hash_a"+i);//this is a rare opportunity to see why const matters - using a const preserves a copy for the promise to work
+      //if I don't use a const, the promise will work on whatever the value of the variable is at the time that it finishes, instead of on whatever value was when it started
+      if(public_hash_field_ai){
+        const num = BigInt(private_number_field_ai.innerHTML);
+        bigint_to_sha256Hex(num).then(X => public_hash_field_ai.innerHTML = X);
+      } else {
+        missing_a_slot = true;
+      }
+    }
+    private_number_field_bi = document.getElementById("private_number_b"+i);
+    if(private_number_field_bi){
+      const public_hash_field_bi = document.getElementById("public_hash_b"+i);
+      if(public_hash_field_bi){
+        const num = BigInt(private_number_field_bi.innerHTML);
+        bigint_to_sha256Hex(num).then(X => public_hash_field_bi.innerHTML = X);
+      } else {
+        missing_b_slot = true;
+      }
+    }
+    
+    if(missing_a_slot && missing_b_slot){
+      newslot = document.createElement("tr");
+      newslot.innerHTML = "<td>"+i+"</td><td id=\"public_hash_a"+i+"\">-</td><td id=\"public_hash_b"+i+"\">-</td>";
+      document.getElementById("public_key").appendChild(newslot);
+      i -= 1;
+    }
+  }
+}
+
+async function sign_message() {
+  const message = document.getElementById("message").value;
+  const hash = await sync_text_hash_hex(message);
+  document.getElementById("message_hash_hex").innerHTML = hash;
+  const bin = BigInt("0x" + hash).toString(2).padStart(256, "0");
+  document.getElementById("message_hash_bin").innerHTML = bin;
+  
+  lamport_signature_textarea = document.getElementById("message_lamport_signature_textarea");
+  lamport_signature_textarea.value = "";
+  for(i=0;i<256;i++){
+    ith_bit = bin.charAt(i);
+    if(ith_bit == "0"){
+      lamport_signature_textarea.value += "\n"+document.getElementById("private_number_a"+i).innerHTML;
+      document.getElementById("private_number_a"+i).style.color = "red";
+    } else {
+      lamport_signature_textarea.value += "\n"+document.getElementById("private_number_b"+i).innerHTML;
+      document.getElementById("private_number_b"+i).style.color = "red";
+    }
+  }
+}
+
+async function sync_text_hash_hex(message) {
+  return await sha256Hex(message);
+}
+
+async function sha256Hex(message) {
+  const bytes = new TextEncoder().encode(message);
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function bigint_to_sha256Hex(num) {
+  const bytes = bigintToBytes(num);
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function bigintToBytes(bn) {//this function simply came from the AI summary of search results after searching "javascript bigint to bytes"
+    let hex = BigInt(bn).toString(16);
+    if (hex.length % 2) hex = '0' + hex; // Ensure even length
+    let len = hex.length / 2;
+    let u8 = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+        u8[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    }
+    return u8;
+}
+
+function random256BigInt() {//Claude Haiku 5.5
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  return BigInt('0x' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join(''));
+}
+
+</script>
+
+</html>
