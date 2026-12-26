@@ -47,7 +47,7 @@ As long as you sign only once, you only reveal one number from each pair, which 
 <input class="styled" type="button" value="sign" onclick="sign_message()"></input>
 
 <article>
-message hash : <article id="message_hash_hex" style="max-width: 64ch; font-family: monospace; overflow-wrap: anywhere;"></article>
+message hash :<br><textarea id="message_hash_hex" class="styled" style="font-family: monospace; overflow-wrap: anywhere; border: 3px solid #0F0;" cols=66 rows=2></textarea>
 <br>
 message hash binary : <article id="message_hash_bin" style="max-width: 64ch; font-family: monospace; overflow-wrap: anywhere;"></article>
 <br>
@@ -55,7 +55,10 @@ lamport signature from the generated private key :
 <br><br>
 <textarea class="styled" id="message_lamport_signature_textarea" style="font-size: 75%;" cols=96 rows=32></textarea>
 <br><br>
-TODO: verify signature
+To verify signature paste the SHA-256 hash of the signed message into the field with a green border and click verify signature.
+<br>
+<input class="styled" type="button" onclick="verify_signature()" value="verify signature"></input>
+<span id="signature_validity_verdict">[signature validity verdict]</span>
 </article>
 
 <hr>
@@ -68,7 +71,7 @@ TODO: verify signature
 
   <table class="styled left" style="font-size: 75%; font-family:monospace;">
     <tbody id="private_key">
-      <tr style="font-size: 200%;"><th colspan=3>private key <input class="styled" type="button" onclick="regenerate_private_key()" value="regenerate"></input> </th></tr>
+      <tr style="font-size: 200%;"><th colspan=3>private key <input class="styled" type="button" onclick="regenerate_private_key()" value="generate random"></input> <input class="styled" type="button" onclick="export_private_key()" value="export to CSV"></input> <input class="styled" type="button" onclick="import_private_key()" value="import from CSV"></input> </th></tr>
       <tr style="font-size: 200%;"><th>i</th><th>number a</th><th>number b</th></tr>
       <tr><td>0</td><td id="private_number_a0">115792089237316195423570985008687907853269984665640564039457584007913129639936</td><td id="private_number_b0">115792089237316195423570985008687907853269984665640564039457584007913129639936</td></tr>
     </tbody>
@@ -76,11 +79,25 @@ TODO: verify signature
   
   <table class="styled left" style="font-size: 75%; font-family:monospace;">
     <tbody id="public_key">
-      <tr style="font-size: 200%;"><th colspan=3>public key <input class="styled" type="button" onclick="regenerate_public_key()" value="regenerate"></input> </th></tr>
+      <tr style="font-size: 200%;"><th colspan=3>public key <input class="styled" type="button" onclick="regenerate_public_key()" value="calculate from private key"></input> <input class="styled" type="button" onclick="export_public_key()" value="export to CSV"></input> <input class="styled" type="button" onclick="import_public_key()" value="import from CSV"></input> </th></tr>
       <tr style="font-size: 200%;"><th>i</th><th>hash a</th><th>hash b</th></tr>
       <tr><td>0</td><td id="public_hash_a0">115792089237316195423570985008687907853269984665640564039457584007913129639936</td><td id="public_hash_b0">115792089237316195423570985008687907853269984665640564039457584007913129639936</td></tr>
     </tbody>
   </table>
+
+<hr>
+
+<h1>Private key CSV export field</h1>
+
+<textarea class="styled" id="private_key_csv_textarea" style="font-size: 75%; font-family: monospace;" cols=192 rows=32></textarea>
+
+<hr>
+
+<h1>Public key CSV export field</h1>
+
+<textarea class="styled" id="public_key_csv_textarea" style="font-size: 75%; font-family: monospace;" cols=192 rows=32></textarea>
+
+<hr>
 
 <script>
 
@@ -179,10 +196,124 @@ function regenerate_public_key(){
   }
 }
 
+function export_private_key(){
+  for( var i = 0; i < 256; i++){
+    var missing_a_slot = false;
+    var missing_b_slot = false;
+    private_number_field_ai = document.getElementById("private_number_a"+i);
+    private_number_field_bi = document.getElementById("private_number_b"+i);
+    if(private_number_field_ai){
+      if(private_number_field_bi){
+        document.getElementById("private_key_csv_textarea").value += private_number_field_ai.innerHTML + "," + private_number_field_bi.innerHTML;
+        if(i!=255){
+          document.getElementById("private_key_csv_textarea").value += "\n";
+        }
+      } else {
+        missing_b_slot = true;
+      }
+    } else {
+      missing_a_slot = true;
+    }
+    
+    if(missing_a_slot || missing_b_slot){
+      break;
+    }
+  }
+}
+
+function import_private_key(){
+  key_csv = document.getElementById("private_key_csv_textarea").value;
+  key_lines = key_csv.split("\n");
+  if(key_lines.length < 256){
+    return;
+  }
+  
+  for( var i = 0; i < 256; i++){
+    var missing_a_slot = false;
+    var missing_b_slot = false;
+    private_number_field_ai = document.getElementById("private_number_a"+i);
+    if(private_number_field_ai){
+      private_number_field_ai.innerHTML = key_lines[i].split(",")[0];
+    } else {
+      missing_a_slot = true;
+    }
+    private_number_field_bi = document.getElementById("private_number_b"+i);
+    if(private_number_field_bi){
+      private_number_field_bi.innerHTML = key_lines[i].split(",")[1];
+    } else {
+      missing_b_slot = true;
+    }
+    
+    if(missing_a_slot && missing_b_slot){
+      newslot = document.createElement("tr");
+      newslot.innerHTML = "<td>"+i+"</td><td id=\"private_number_a"+i+"\">-</td><td id=\"private_number_b"+i+"\">-</td>";
+      document.getElementById("private_key").appendChild(newslot);
+      i -= 1;
+    }
+  }
+}
+
+function export_public_key(){
+  for( var i = 0; i < 256; i++){
+    var missing_a_slot = false;
+    var missing_b_slot = false;
+    public_hash_field_ai = document.getElementById("public_hash_a"+i);
+    public_hash_field_bi = document.getElementById("public_hash_b"+i);
+    if(public_hash_field_ai){
+      if(public_hash_field_bi){
+        document.getElementById("public_key_csv_textarea").value += public_hash_field_ai.innerHTML + "," + public_hash_field_bi.innerHTML;
+        if(i!=255){
+          document.getElementById("public_key_csv_textarea").value += "\n";
+        }
+      } else {
+        missing_b_slot = true;
+      }
+    } else {
+      missing_a_slot = true;
+    }
+    
+    if(missing_a_slot || missing_b_slot){
+      break;
+    }
+  }
+}
+
+function import_public_key(){
+  key_csv = document.getElementById("public_key_csv_textarea").value;
+  key_lines = key_csv.split("\n");
+  if(key_lines.length < 256){
+    return;
+  }
+  
+  for( var i = 0; i < 256; i++){
+    var missing_a_slot = false;
+    var missing_b_slot = false;
+    public_hash_field_ai = document.getElementById("public_hash_a"+i);
+    if(public_hash_field_ai){
+      public_hash_field_ai.innerHTML = key_lines[i].split(",")[0];
+    } else {
+      missing_a_slot = true;
+    }
+    public_hash_field_bi = document.getElementById("public_hash_b"+i);
+    if(public_hash_field_bi){
+      public_hash_field_bi.innerHTML = key_lines[i].split(",")[1];
+    } else {
+      missing_b_slot = true;
+    }
+    
+    if(missing_a_slot && missing_b_slot){
+      newslot = document.createElement("tr");
+      newslot.innerHTML = "<td>"+i+"</td><td id=\"public_hash_a"+i+"\">-</td><td id=\"public_hash_b"+i+"\">-</td>";
+      document.getElementById("public_key").appendChild(newslot);
+      i -= 1;
+    }
+  }
+}
+
 async function sign_message() {
   const message = document.getElementById("message").value;
   const hash = await sync_text_hash_hex(message);
-  document.getElementById("message_hash_hex").innerHTML = hash;
+  document.getElementById("message_hash_hex").value = hash;
   const bin = BigInt("0x" + hash).toString(2).padStart(256, "0");
   document.getElementById("message_hash_bin").innerHTML = bin;
   
@@ -191,11 +322,67 @@ async function sign_message() {
   for(i=0;i<256;i++){
     ith_bit = bin.charAt(i);
     if(ith_bit == "0"){
-      lamport_signature_textarea.value += "\n"+document.getElementById("private_number_a"+i).innerHTML;
+      lamport_signature_textarea.value += document.getElementById("private_number_a"+i).innerHTML;
       document.getElementById("private_number_a"+i).style.color = "red";
     } else {
-      lamport_signature_textarea.value += "\n"+document.getElementById("private_number_b"+i).innerHTML;
+      lamport_signature_textarea.value += document.getElementById("private_number_b"+i).innerHTML;
       document.getElementById("private_number_b"+i).style.color = "red";
+    }
+    if(i != 255){
+      lamport_signature_textarea.value += "\n";
+    }
+  }
+}
+
+async function verify_signature(){
+  const message = document.getElementById("message").value;
+  let hash = "";
+  if(message){
+    hash = await sync_text_hash_hex(message);
+    document.getElementById("message_hash_hex").value = hash;
+  } else {
+    hash = document.getElementById("message_hash_hex").value;
+  }
+  const bin = await BigInt("0x" + hash).toString(2).padStart(256, "0");
+  document.getElementById("message_hash_bin").innerHTML = bin;
+  
+  lamport_signature_textarea = document.getElementById("message_lamport_signature_textarea");
+  signature_csv = lamport_signature_textarea.value;
+  const signature_lines = signature_csv.split("\n");
+  if(signature_lines.length < 256){
+    return;
+  }
+  
+  var signature_is_valid = true;
+  for(i=0;i<256;i++){
+    const ith_bit = bin.charAt(i);
+    const ith_number = signature_lines[i];
+    const ith_number_hash_calculated = await bigint_to_sha256Hex(BigInt(ith_number));
+    
+    if(ith_bit == "0"){
+      const ith_number_hash_loaded = document.getElementById("public_hash_a"+i).innerHTML;
+      if(ith_number_hash_loaded == ith_number_hash_calculated){
+        document.getElementById("public_hash_a"+i).style.color = "#0FF";
+      } else {
+        document.getElementById("public_hash_a"+i).style.color = "red";
+        signature_is_valid = false;
+      }
+    } else {
+      const ith_number_hash_loaded = document.getElementById("public_hash_b"+i).innerHTML;
+      if(ith_number_hash_loaded == ith_number_hash_calculated){
+        document.getElementById("public_hash_b"+i).style.color = "#0FF";
+      } else {
+        document.getElementById("public_hash_b"+i).style.color = "red";
+        signature_is_valid = false;
+      }
+    }
+    
+    if(signature_is_valid){
+      document.getElementById("signature_validity_verdict").innerHTML = "Signature is valid";
+        document.getElementById("signature_validity_verdict").style.color = "#0FF";
+    } else {
+      document.getElementById("signature_validity_verdict").innerHTML = "Signature is wrong";
+        document.getElementById("signature_validity_verdict").style.color = "#F00";
     }
   }
 }
