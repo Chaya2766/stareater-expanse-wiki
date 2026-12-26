@@ -2,7 +2,7 @@
  <link rel="stylesheet" href="../index.css"></link>
 </head>
 <html class="background2" id="page">
-<article class="warning">this warning lets the reader know something important about the page. If this sentence is still here on a page different than the testpage.html then I forgot to change it while making a new page.</article>
+<article class="warning">this is just a demonstration of an idea, not a validated cryptosystem implementation, it could very well have bugs that make it unsecure.</article>
 <a style="float: right;" target="_blank" href="../index.html?page=pages/lamport_signatures.html">link to this page</a>
 
 <h1>Lamport signatures</h1>
@@ -10,7 +10,7 @@
 
 <img src="../images/card_placeholder.png" class="basics"></img>
 <article class="basics">
-A public key cryptographic scheme devised in the first gigasecond of <a href="unix_time.html">unix time</a> which proved so robust that it had not been broken through all the gigaseconds since then.
+A public key signature scheme devised in the first gigasecond of <a href="unix_time.html">unix time</a> which proved so robust that it had not been broken through all the gigaseconds since then.
 <br><br>
 The strength of a particular key relies entirely on the chosen cryptographic hash function, and this scheme has the most notable drawback that a key can only be used once to sign a piece of data, because every signing reveals a part of the private key.
 <br><br>
@@ -55,8 +55,11 @@ lamport signature from the generated private key :
 <br><br>
 <textarea class="styled" id="message_lamport_signature_textarea" style="font-size: 75%;" cols=96 rows=32></textarea>
 <br><br>
-To verify signature paste the SHA-256 hash of the signed message into the field with a green border and click verify signature.
-<br>
+To verify signature, paste the signed message in the message field and signature into signature field.<br>
+If the message field contains any text, the SHA-256 hash field will be automatically filled with a hash of that text.<br>
+You can also leave the message field empty and just past the SHA-256 hash directly into the field with a green border.<br>
+Once that is done, click verify signature.
+<br><br>
 <input class="styled" type="button" onclick="verify_signature()" value="verify signature"></input>
 <span id="signature_validity_verdict">[signature validity verdict]</span>
 </article>
@@ -319,7 +322,7 @@ async function sign_message() {
   
   lamport_signature_textarea = document.getElementById("message_lamport_signature_textarea");
   lamport_signature_textarea.value = "";
-  for(i=0;i<256;i++){
+  for(let i=0;i<256;i++){
     ith_bit = bin.charAt(i);
     if(ith_bit == "0"){
       lamport_signature_textarea.value += document.getElementById("private_number_a"+i).innerHTML;
@@ -354,7 +357,7 @@ async function verify_signature(){
   }
   
   var signature_is_valid = true;
-  for(i=0;i<256;i++){
+  for(let i=0;i<256;i++){
     const ith_bit = bin.charAt(i);
     const ith_number = signature_lines[i];
     const ith_number_hash_calculated = await bigint_to_sha256Hex(BigInt(ith_number));
