@@ -13,7 +13,7 @@ temperature regulation - MISSING
 first aid supplies - MISSING, or should I assume the inhabitant's implanted medisystem is going to be enough?
 food and water storage - MISSING, just keep everything on the floor somewhere?
 trash disposal - MISSING, just use trash bags?
-interior pressure regulation - MISSING, also note on this, is it safe to use a pure oxygen 0.21bar atmosphere?
+interior pressure regulation - MISSING, also note on this, is it safe to use a pure oxygen 0.21bar atmosphere? Yes, it is already established that that is safe enough
 airlock pressure regulation - provided by manually operated ball valves providing the ability to manually open a hole from the airlock to the outside, or to the inside of the house, which does not retain the air. A better solution may or may not be worth considering - the airlock room could have a battery-powered pump in it that compresses all the air into storage tanks, and releases the air into the room when represurization is needed - is that worth the added complexity? It is probably worth it if atmosphere uses nitrogen which is expensive, not worth it if it is just oxygen which is cheap
 
 non-necessities
@@ -298,30 +298,30 @@ module pathouse(doorstate=[0,0,1]){
 color([0.5,0.5,0.5]){
     difference(){
         translate([-75,-75,-75]){
-            cube([4000,4000,4000]);
+            cube([5000,5000,5000]);
         }
-        cube([3850,3850,3850]);
-        translate([3800,2850-100,100]){
+        cube([4850,4850,4850]);
+        translate([4800,3850-100,100]){
             cube([200,1000,2000]);
         }
     }
 
     //internal airlock wall
     difference(){
-        translate([2850-75,0,0]){
-            cube([75,3850,2200]);
+        translate([2850-75,2850,0]){
+            cube([75,2000,2200]);
         }
-        translate([2750,100,100]){
-            cube([200,1000,2000]);
-        }
+        //translate([2750,100,100]){
+        //    cube([200,1000,2000]);
+        //}//this is left over from when the door was in this wall and the airlock was 5m long
     }
 }
 
 //airlock doors
-translate([2850,0100,100]){//inner door
-    rotate([0,0,180]){pathouse_door(swingdirection=-0.9,open=doorstate[1]);}
+translate([4750,2800,100]){//inner door
+    rotate([0,0,270]){scale([-1,1,1]){pathouse_door(swingdirection=-0.9,open=doorstate[1]);}}
 }
-translate([3850,3850-100,100]){//outer door
+translate([4850,4850-100,100]){//outer door
     pathouse_door(swingdirection=-0.9,open=doorstate[0]);
 }
 //both doors hinge inwards
@@ -330,7 +330,7 @@ translate([3850,3850-100,100]){//outer door
 color([0.5,0.5,0.5]){
     difference(){
     translate([0,0,2200]){
-        cube([3850,3850,75]);
+        cube([4850,4850,75]);
     }
     translate([0,1000,2100]){
         cube([1000,2200,275]);
@@ -376,8 +376,9 @@ color([0.5,0.5,0.5]){
     }
     //bathroom wall
     difference(){
-        translate([1000,2800,0])cube([1850,75,2200]);
+        translate([1000,2800,0])cube([3850,75,2200]);
         translate([1175,2750,100])cube([1000,175,2000]);
+        translate([3750,2750,100])cube([1000,175,2000]);
     }
 }
 //bathroom door
@@ -386,24 +387,26 @@ translate([1175,2800,100]){
 }
 
 //bathtub / shower boundary
-color([0.5,0.5,0.5]){
-    translate([2175,2850,0]){
-        cube([75,1000,600]);
-        //cube([600,75,600]);
-    }
-}
+//REMOVED - having a tiny bathtub like this no longer makes sense after increasing the house to 5m
+//make a proper bathtub with its own waste water container as its own module
+//color([0.5,0.5,0.5]){
+//    translate([2175,2850,0]){
+//        cube([75,1000,600]);
+//        //cube([600,75,600]);
+//    }
+//}
 //bathtub polyethylene foam lining
-color([0.95,0.95,0.95]){
-    translate([2250,2875,0]){
-        difference(){
-        cube([525,975,610]);
-        translate([10,10,10])cube([505,955,610]);
-        }
-    }
-}
+//color([0.95,0.95,0.95]){
+//    translate([2250,2875,0]){
+//        difference(){
+//        cube([525,975,610]);
+//        translate([10,10,10])cube([505,955,610]);
+//        }
+//    }
+//}
 
 //sink
-translate([1330,3500,0]){
+translate([1330,4500,0]){
     pathouse_sink();
 }
 //idea is that sink has a heater built in
@@ -412,20 +415,20 @@ translate([100,3000]) pathouse_toilet();
 
 //mattress and pillows
 color([0.8,0.8,0.8]){
-translate([2800,1800,2275]){cube([1000,2000,200]);}
-translate([2950,3300,2475]){cube([800,500,100]);}
-translate([3300,3400,2575]){cube([300,300,100]);}
-translate([3000,1850,2475]){rotate([0,0,-20]){cube([300,1500,200]);}}
+translate([3800,2800,2275]){cube([1000,2000,200]);}
+translate([3950,4300,2475]){cube([800,500,100]);}
+translate([4300,4400,2575]){cube([300,300,100]);}
+translate([4000,2850,2475]){rotate([0,0,-20]){cube([300,1500,200]);}}
 }
 //night lamp
-translate([2700,3700,2275]){
+translate([3700,4700,2275]){
     color([0.2,0.2,0.2])cylinder(d=80,h=30);
     translate([0,0,10])color([1,0.8,0])cylinder(d=60,h=160);
     translate([0,0,160])color([0.2,0.2,0.2])cylinder(d=80,h=30);
 }
 
 //stove
-translate([2450,2200,0]){
+translate([4450,0200,0]){
     color([0.65,0.65,0.65]){
         difference(){
             cube([250,500,1000]);
@@ -463,9 +466,9 @@ translate([2300,3000,0]){
 
 
 
-$vpt=[2000,2000,2000];
+$vpt=[2500,2500,2500];
 $vpr=[55,0,360*$t];
-$vpd=1.7e4;
+$vpd=2.1e4;
 
 //half-cut viewing
 /*
